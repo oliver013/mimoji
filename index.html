@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG Adventure</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <h1>RPG Adventure</h1>
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+            <button id="login-btn">Login</button>
+            <button id="new-character-btn">Create New Character</button>
+        </div>
+
+        <!-- Character Creation Screen -->
+        <div id="character-creation" class="screen hidden">
+            <h1>Create Your Character</h1>
+            <div class="form-group">
+                <label for="character-name">Character Name:</label>
+                <input type="text" id="character-name" placeholder="Enter character name">
+            </div>
+            <div class="form-group">
+                <label>Character Appearance:</label>
+                <div class="sprite-selection">
+                    <div class="sprite-option selected" data-sprite="warrior"></div>
+                    <div class="sprite-option" data-sprite="mage"></div>
+                    <div class="sprite-option" data-sprite="rogue"></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Character Color:</label>
+                <div class="color-selection">
+                    <div class="color-option selected" data-color="blue" style="background-color: #3498db;"></div>
+                    <div class="color-option" data-color="red" style="background-color: #e74c3c;"></div>
+                    <div class="color-option" data-color="green" style="background-color: #2ecc71;"></div>
+                    <div class="color-option" data-color="purple" style="background-color: #9b59b6;"></div>
+                </div>
+            </div>
+            <button id="create-character-btn">Create Character</button>
+            <button id="back-to-login-btn">Back to Login</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <!-- Game Map -->
+            <div id="game-map"></div>
+            
+            <!-- Player Character -->
+            <div id="player"></div>
+            
+            <!-- HUD -->
+            <div id="hud">
+                <div class="stats-panel">
+                    <div class="stat">
+                        <span>Health:</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill health-fill" id="health-bar"></div>
+                        </div>
+                        <span id="health-value">100/100</span>
+                    </div>
+                    <div class="stat">
+                        <span>Energy:</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill energy-fill" id="energy-bar"></div>
+                        </div>
+                        <span id="energy-value">100/100</span>
+                    </div>
+                    <div class="stat">
+                        <span>XP:</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill xp-fill" id="xp-bar"></div>
+                        </div>
+                        <span id="xp-value">0/100</span>
+                    </div>
+                    <div class="player-info">
+                        <span id="player-name">Player</span>
+                        <span id="player-level">Level 1</span>
+                    </div>
+                </div>
+                
+                <div class="inventory-panel">
+                    <h3>Inventory</h3>
+                    <div id="inventory-slots"></div>
+                </div>
+                
+                <div class="quest-panel">
+                    <h3>Quests</h3>
+                    <ul id="quest-list"></ul>
+                </div>
+            </div>
+            
+            <!-- Combat Modal -->
+            <div id="combat-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Combat</h2>
+                    <div class="combat-area">
+                        <div class="combat-character">
+                            <div id="player-combat"></div>
+                            <div class="combat-stats">
+                                <div class="combat-health">
+                                    <span>HP:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill health-fill" id="player-combat-health"></div>
+                                    </div>
+                                    <span id="player-combat-health-value">100/100</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combat-vs">VS</div>
+                        <div class="combat-character">
+                            <div id="enemy-combat"></div>
+                            <div class="combat-stats">
+                                <div class="combat-health">
+                                    <span>HP:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill health-fill" id="enemy-combat-health"></div>
+                                    </div>
+                                    <span id="enemy-combat-health-value">100/100</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="combat-actions">
+                        <button id="attack-btn">Attack</button>
+                        <button id="special-btn">Special Attack</button>
+                        <button id="heal-btn">Heal</button>
+                        <button id="flee-btn">Flee</button>
+                    </div>
+                    <div id="combat-log"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+    <script src="js/character.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/combat.js"></script>
+</body>
+</html>

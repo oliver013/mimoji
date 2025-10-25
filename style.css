@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 1000px;
+    height: 700px;
+    background-color: #222;
+    border: 4px solid #444;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #222;
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Login and Character Creation Screens */
+.form-group {
+    margin: 15px 0;
+    width: 300px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: white;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+.sprite-selection, .color-selection {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.sprite-option {
+    width: 64px;
+    height: 64px;
+    border: 2px solid #444;
+    cursor: pointer;
+    background-size: cover;
+}
+
+.sprite-option[data-sprite="warrior"] {
+    background-color: #3498db;
+}
+
+.sprite-option[data-sprite="mage"] {
+    background-color: #9b59b6;
+}
+
+.sprite-option[data-sprite="rogue"] {
+    background-color: #2ecc71;
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #444;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.sprite-option.selected, .color-option.selected {
+    border: 2px solid #f1c40f;
+}
+
+/* Game Screen */
+#game-map {
+    position: relative;
+    width: 1600px;
+    height: 1600px;
+    background-color: #4a6c2f;
+    display: grid;
+    grid-template-columns: repeat(100, 16px);
+    grid-template-rows: repeat(100, 16px);
+}
+
+.tile {
+    width: 16px;
+    height: 16px;
+    background-size: cover;
+}
+
+.tile-grass {
+    background-color: #4a6c2f;
+}
+
+.tile-water {
+    background-color: #3498db;
+}
+
+.tile-path {
+    background-color: #d2b48c;
+}
+
+.tile-tree {
+    background-color: #2d4a22;
+}
+
+.tile-rock {
+    background-color: #7f8c8d;
+}
+
+.tile-house {
+    background-color: #c0392b;
+}
+
+.tile-dungeon {
+    background-color: #34495e;
+}
+
+.tile-plant {
+    background-color: #27ae60;
+}
+
+.tile-enemy {
+    background-color: #e74c3c;
+}
+
+#player {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-color: #3498db;
+    border-radius: 50%;
+    z-index: 10;
+    transition: top 0.1s, left 0.1s;
+}
+
+.sprite-blue {
+    background-color: #3498db !important;
+}
+
+.sprite-red {
+    background-color: #e74c3c !important;
+}
+
+.sprite-green {
+    background-color: #2ecc71 !important;
+}
+
+.sprite-purple {
+    background-color: #9b59b6 !important;
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.stats-panel, .inventory-panel, .quest-panel {
+    width: 30%;
+    height: 100%;
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    overflow-y: auto;
+}
+
+.stat {
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.stat span {
+    margin-right: 5px;
+    width: 60px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 15px;
+    background-color: #444;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-right: 5px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 100%;
+    transition: width 0.3s;
+}
+
+.health-fill {
+    background-color: #e74c3c;
+}
+
+.energy-fill {
+    background-color: #f39c12;
+}
+
+.xp-fill {
+    background-color: #9b59b6;
+}
+
+.player-info {
+    margin-top: 10px;
+    text-align: center;
+}
+
+#inventory-slots {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.inventory-slot {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #555;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.inventory-slot .item-count {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.quest-panel ul {
+    list-style-type: none;
+    margin-top: 5px;
+}
+
+.quest-panel li {
+    margin-bottom: 5px;
+    padding: 5px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+/* Combat Modal */
+.modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    width: 80%;
+    height: 80%;
+    background-color: #222;
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.combat-area {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 50%;
+    margin: 20px 0;
+}
+
+.combat-character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#player-combat, #enemy-combat {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+#player-combat {
+    background-color: #3498db;
+}
+
+#enemy-combat {
+    background-color: #e74c3c;
+}
+
+.combat-vs {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.combat-actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#combat-log {
+    height: 100px;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Animation classes */
+.walking-up, .walking-down, .walking-left, .walking-right {
+    animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.harvestable {
+    cursor: pointer;
+}
+
+.harvestable:hover {
+    filter: brightness(1.2);
+}
